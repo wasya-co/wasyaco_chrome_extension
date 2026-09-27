@@ -1,5 +1,5 @@
 {
-  "name": "example_crxjs",
+  "name": "wasyaco_chrome_extension",
   "type": "module",
   "version": "1.0.0",
   "private": true,

@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "wasyaco_chrome_extension",
+  "version": "1.0.0",
+  "icons": {
+    "48": "public/logo.png"
+  },
+  "permissions": [
+    "sidePanel",
+    "contentSettings",
+    "tabs",
+    "scripting"
+  ],
+  "action": {
+    "default_icon": {
+      "48": "public/logo.png"
+    },
+    "default_popup": "src/popup/index.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "src/clock/clock.html"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/main.jsx-loader-e-O1y9kX.js"
+      ],
+      "matches": [
+        "https://*/*"
+      ],
+      "css": [
+        "assets/main-Nf2o0Exx.css"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://*/*"
+      ],
+      "resources": [
+        "assets/jsx-runtime-18NIdeNA.js",
+        "assets/main.jsx-B_LwUN5N.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
