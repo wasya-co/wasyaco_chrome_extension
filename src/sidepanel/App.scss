@@ -14,7 +14,27 @@
 
 .sidepanel-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.inject-dark-theme-button {
+  border: 1px solid #666;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.inject-dark-theme-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.inject-dark-theme-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .close-sidepanel-button {
@@ -27,6 +47,7 @@
   color: inherit;
   font-weight: 700;
   cursor: pointer;
+  margin-left: auto;
 }
 
 .close-sidepanel-button:hover {

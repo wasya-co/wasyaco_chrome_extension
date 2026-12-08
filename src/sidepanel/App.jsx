@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import SearchWidget from '@/components/SearchWidget'
+import darkThemeCss from '@/themes/dark.css?raw'
 import './App.scss'
 import { logg } from '$shared'
 
@@ -9,6 +10,7 @@ export default function App() {
   ])
   const [draft, setDraft] = useState('')
   const [isSending, setIsSending] = useState(false)
+  const [isInjectingDarkTheme, setIsInjectingDarkTheme] = useState(false)
   const historyRef = useRef(null)
 
   useEffect(() => {
@@ -17,8 +19,11 @@ export default function App() {
   }, [messages])
 
   const getActiveTab = async () => {
-    const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true })
-    return activeTab
+    // Side panel context: prefer the last focused browser window's active tab.
+    const [focusedTab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true })
+    if (focusedTab?.id) return focusedTab
+    const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true })
+    return currentTab
   }
 
   const parseAiOutput = (rawText) => {
@@ -323,9 +328,43 @@ export default function App() {
     window.close()
   }
 
+  const handleInjectDarkTheme = async () => {
+    if (isInjectingDarkTheme) return
+    setIsInjectingDarkTheme(true)
+    try {
+      const activeTab = await getActiveTab()
+      if (!activeTab?.id) throw new Error('No active tab found')
+
+      await chrome.scripting.insertCSS({
+        target: { tabId: activeTab.id, allFrames: true },
+        css: darkThemeCss,
+      })
+
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', text: `Dark theme injected into tab ${activeTab.id}.` },
+      ])
+    } catch (error) {
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', text: `Dark theme inject failed: ${error.message}` },
+      ])
+    } finally {
+      setIsInjectingDarkTheme(false)
+    }
+  }
+
   return (
     <div className="sidepanel-shell">
       <div className="sidepanel-header">
+        <button
+          type="button"
+          className="inject-dark-theme-button"
+          onClick={handleInjectDarkTheme}
+          disabled={isInjectingDarkTheme}
+        >
+          {isInjectingDarkTheme ? 'Injecting...' : 'inject dark theme'}
+        </button>
         <button
           type="button"
           className="close-sidepanel-button"
