@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./jsx-runtime-COKUHM2G.js";var r=t(),i=e(),a=n();function o(){let[e,t]=(0,r.useState)(!1);return(0,a.jsx)(`i`,{})}console.log(`[CRXJS] Hello world from content script!`);var s=document.createElement(`div`);s.id=`crxjs-app`,document.body.appendChild(s),(0,i.createRoot)(s).render((0,a.jsx)(r.StrictMode,{children:(0,a.jsx)(o,{})}));

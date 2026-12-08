@@ -1,20 +1,42 @@
-
-import react, { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import './Widget.scss'
+
+const storageKeyFor = (name) => `searchWidget:${name}`
 
 /**
  * SearchWidget
 **/
 const SearchWidget = ({ children, ...props }) => {
-  // logg(props, 'SearchWidget')
   const {
     name,
     targetBlank = true,
     url,
   } = props
 
-  const [ q, setQ ] = useState('')
+  const [q, setQ] = useState('')
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const key = storageKeyFor(name)
+
+    chrome.storage.local.get([key], (result) => {
+      if (cancelled) return
+      const saved = result?.[key]
+      if (typeof saved === 'string') setQ(saved)
+      setReady(true)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [name])
+
+  useEffect(() => {
+    if (!ready) return
+    chrome.storage.local.set({ [storageKeyFor(name)]: q })
+  }, [name, q, ready])
 
   const handleSubmit = (ev) => {
     ev.preventDefault()

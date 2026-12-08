@@ -9,7 +9,8 @@
     "sidePanel",
     "contentSettings",
     "tabs",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_icon": {
@@ -17,7 +18,8 @@
     }
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
   },
   "chrome_url_overrides": {
     "newtab": "src/clock/clock.html"
@@ -25,7 +27,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/main.jsx-loader-e-O1y9kX.js"
+        "assets/main.jsx-loader-BvrHlKCo.js"
       ],
       "matches": [
         "https://*/*"
@@ -48,8 +50,8 @@
         "https://*/*"
       ],
       "resources": [
-        "assets/jsx-runtime-18NIdeNA.js",
-        "assets/main.jsx-B_LwUN5N.js"
+        "assets/jsx-runtime-COKUHM2G.js",
+        "assets/main.jsx-CCP26jec.js"
       ],
       "use_dynamic_url": false
     }

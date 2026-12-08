@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n,t as r}from"./jsx-runtime-18NIdeNA.js";var i=e(n(),1),a=t(),o=r();function s(){let[e,t]=(0,i.useState)(!1);return(0,o.jsx)(`i`,{})}console.log(`[CRXJS] Hello world from content script!`);var c=document.createElement(`div`);c.id=`crxjs-app`,document.body.appendChild(c),(0,a.createRoot)(c).render((0,o.jsx)(i.StrictMode,{children:(0,o.jsx)(s,{})}));

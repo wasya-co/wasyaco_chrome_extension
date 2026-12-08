@@ -13,6 +13,7 @@ export default defineManifest({
     'contentSettings',
     'tabs',
     'scripting',
+    'storage',
   ],
   action: {
     default_icon: {
