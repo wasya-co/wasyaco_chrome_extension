@@ -11,3 +11,5 @@
          headtts is driven by this
 1.2.0 :: 2026-05-02 :: adding back 0.1.5, both extension and puppeteer custom driver are now in.
 
+2.0.0 :: 2026-12-07 :: reset. versioning is all whacky. This is a good one, and works with the side panel.
+3.0.0 :: 2026-12-07 :: lets inject dark theme.

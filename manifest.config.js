@@ -18,7 +18,9 @@ export default defineManifest({
     default_icon: {
       48: 'public/logo.png',
     },
-    default_popup: 'src/popup/index.html',
+  },
+  background: {
+    service_worker: 'src/background.js',
   },
   chrome_url_overrides: {
     newtab: "src/clock/clock.html",

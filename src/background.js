@@ -1,5 +1,19 @@
 var CHAT_WS_URL = "ws://127.0.0.1:3001";
 
+async function openSidePanel(tab) {
+	if (!tab?.windowId) {
+		const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+		tab = activeTab;
+	}
+	if (!tab?.windowId) return;
+
+	await chrome.sidePanel.open({ windowId: tab.windowId });
+}
+
+chrome.action.onClicked.addListener((tab) => {
+	openSidePanel(tab).catch((error) => console.error(error));
+});
+
 chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
 	if (!request || request.type !== "CHAT_SEND" || typeof request.text !== "string") {
 		return;
@@ -28,46 +42,3 @@ chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
 	};
 	return true;
 });
-
-function sendToggleToTab(tab) {
-	if (!tab || !tab.id) return;
-	chrome.tabs.sendMessage(tab.id, { action: "toggleSidebar" }, function () {
-		if (chrome.runtime.lastError) {
-			/* Page may have no content script yet (or is disallowed like chrome://). */
-			injectScriptsAndRetry(tab.id);
-		}
-	});
-}
-
-function injectScriptsAndRetry(tabId) {
-	chrome.tabs.executeScript(tabId, { file: "libs/jquery.js" }, function () {
-		if (chrome.runtime.lastError) return;
-		chrome.tabs.executeScript(tabId, { file: "src/sidebar.js" }, function () {
-			if (chrome.runtime.lastError) return;
-			chrome.tabs.insertCSS(tabId, { file: "src/grid.css" }, function () {
-				if (chrome.runtime.lastError) return;
-				chrome.tabs.sendMessage(tabId, { action: "toggleSidebar" }, function () {
-					/* Ignore lastError; tab may still be restricted. */
-				});
-			});
-		});
-	});
-}
-
-function toggleSidebarOnActiveTab(fallbackTab) {
-	if (fallbackTab && fallbackTab.id) {
-		sendToggleToTab(fallbackTab);
-		return;
-	}
-	chrome.tabs.query({ active: true, lastFocusedWindow: true }, function (tabs) {
-		if (chrome.runtime.lastError || !tabs || !tabs.length) return;
-		sendToggleToTab(tabs[0]);
-	});
-}
-
-var actionApi = chrome.action || chrome.browserAction;
-if (actionApi && actionApi.onClicked && actionApi.onClicked.addListener) {
-	actionApi.onClicked.addListener(function (tab) {
-		toggleSidebarOnActiveTab(tab);
-	});
-}
